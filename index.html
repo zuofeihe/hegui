@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>中银合规人生——我的职场合规养成记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        /* 头部红色主题栏 */
+        .header {
+            background: #c41e3a;
+            color: #fff;
+            padding: 16px 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px #9e1628;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        /* 通用卡片样式 */
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(196,30,58,0.1);
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 19px;
+            color: #c41e3a;
+            font-weight: bold;
+            margin-bottom: 16px;
+            border-left: 4px solid #c41e3a;
+            padding-left: 10px;
+        }
+        /* 首页登录表单 */
+        .form-item {
+            margin-bottom: 16px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        .form-item input, .form-item select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d8e3;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #c41e3a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #9e1628;
+        }
+        .btn-green {
+            background: #23863a;
+        }
+        .btn-red {
+            background: #c42828;
+        }
+        .btn-gray {
+            background: #6c757d;
+        }
+        /* 游戏说明文本 */
+        .desc-text {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444;
+        }
+        .desc-text ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .desc-text li {
+            margin: 6px 0;
+        }
+        /* 游戏内数据面板 */
+        .info-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(196,30,58,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .info-item {
+            text-align: center;
+            padding: 10px;
+            border-left: 4px solid #c41e3a;
+            background: #fff7f8;
+        }
+        .info-item h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        .info-item .num {
+            font-size: 22px;
+            font-weight: bold;
+            color: #c41e3a;
+        }
+        /* 事件卡片 */
+        .event-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(196,30,58,0.1);
+            margin-bottom: 24px;
+        }
+        .event-title {
+            font-size: 20px;
+            color: #c41e3a;
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+        .event-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 24px;
+        }
+        /* 选择按钮组 */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-btn {
+            padding: 14px 18px;
+            border: 1px solid #c41e3a;
+            background: #fff;
+            color: #c41e3a;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .option-btn:hover {
+            background: #c41e3a;
+            color: #fff;
+        }
+        /* 警示弹窗 */
+        .warn-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 998;
+        }
+        .warn-box {
+            background: #fff;
+            width: 92%;
+            max-width: 580px;
+            padding: 30px;
+            border-radius: 12px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .warn-box h3 {
+            color: #c42828;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+        .warn-text {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #333;
+            white-space: pre-line;
+            margin-bottom: 20px;
+        }
+        /* 结局弹窗 */
+        .end-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 620px;
+            padding: 36px;
+            border-radius: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-box h2 {
+            font-size: 26px;
+            margin-bottom: 16px;
+            color: #c41e3a;
+        }
+        .end-label {
+            font-size: 17px;
+            font-weight: bold;
+            margin: 12px 0 6px;
+            color: #c41e3a;
+        }
+        .end-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            white-space: pre-line;
+        }
+        .consequence-box {
+            background: #fff2f2;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 16px 0;
+            color: #c42828;
+        }
+        .good-consequence {
+            background: #f0fdf4;
+            color: #1a7d36;
+        }
+        .report-block {
+            border: 1px solid #c41e3a;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 20px 0;
+            background: #fff7f8;
+        }
+        .report-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #c41e3a;
+            margin-bottom: 14px;
+        }
+        /* 统计面板样式 */
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        .stat-red {
+            color: #c42828;
+            font-weight: bold;
+        }
+        /* 页面切换控制 */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .footer-tip {
+            text-align: center;
+            margin-top: 40px;
+            color: #b81010;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>中银合规人生——我的职场合规养成记</h1>
+        <p>风险为本 · 行稳致远</p>
+    </div>
+
+    <div class="container">
+        <!-- 页面1：首页登录+游戏说明 -->
+        <div class="page active" id="pageHome">
+            <!-- 员工信息采集卡片 -->
+            <div class="card">
+                <div class="card-title">员工信息登录采集</div>
+                <div class="form-item">
+                    <label>员工工号（必填）</label>
+                    <input type="text" id="inputUid" placeholder="请输入本行员工工号">
+                </div>
+                <div class="form-item">
+                    <label>员工姓名（必填）</label>
+                    <input type="text" id="inputName" placeholder="请输入本人姓名">
+                </div>
+                <div class="form-item">
+                    <label>所属部门/网点</label>
+                    <select id="inputDept">
+                        <option value="">请选择部门</option>
+                        <option value="营业部">营业部</option>
+                        <option value="神奇路支行">神奇路支行</option>
+                        <option value="云南路支行">云南路支行</option>
+                        <option value="云南路支行">云南路支行</option>
+                        <option value="个人金融部">个人金融部</option>
+                        <option value="公司金融部">公司金融部</option>
+                        <option value="普惠金融事业部">普惠金融事业部</option>
+                        <option value="综合管理部">综合管理部</option>
+                        <option value="风险内控部">风险内控部</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label>岗位类型</label>
+                    <select id="inputPost">
+                        <option value="">请选择岗位</option>
+                        <option value="新员工实习生">新员工实习生</option>
+                        <option value="综合服务经理">综合服务经理</option>
+                        <option value="客户经理">客户经理</option>
+                        <option value="中后台条线">中后台条线</option>
+                        <option value="支行管理层">支行管理层</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="startGame()">进入合规闯关游戏</button>
+                <button class="btn btn-green" style="margin-top:12px" onclick="switchPage('pageAdmin')">管理员数据统计后台</button>
+            </div>
+
+            <!-- 游戏完整说明卡片 -->
+            <div class="card">
+                <div class="card-title">游戏规则与培育说明</div>
+                <div class="desc-text">
+                    <strong>一、游戏简介</strong>
+                    <p>本游戏为分行数字化合规警示教育工具，围绕柜面运营、信贷风控、反洗钱、廉洁从业六大真实职场场景设置抉择题目，无选项标签提示，依靠自身合规认知做出选择，全程模拟真实职场晋升与风险问责。</p>
+                    <br>
+                    <strong>二、三维养成指标</strong>
+                    <ul>
+                        <li>合规积分：初始50分，标准合规选择加分，违规操作扣分，决定最终职级</li>
+                        <li>风险值：初始0分，违规操作增加风险值，高风险触发负面结局</li>
+                        <li>职场年份：每完成一道职场抉择自动增加1年，模拟职业成长周期</li>
+                    </ul>
+                    <br>
+                    <strong>三、选择与警示机制</strong>
+                    <ul>
+                        <li>最优合规选择：直接进入下一题，无弹窗</li>
+                        <li>折中中性选择：弹出轻度风险警示弹窗，讲解隐性合规隐患</li>
+                        <li>严重违规选择：弹出重度警示教育弹窗，列明制度、问责、终身追责后果</li>
+                    </ul>
+                    <br>
+                    <strong>四、职级晋升规则</strong>
+                    <p>合规积分≥80自动晋升一级，共5档：实习生→柜员专员→部门主管→支行经理→支行行长</p>
+                    <br>
+                    <strong>五、输出成果</strong>
+                    <p>闯关完成自动生成完整《个人合规分析报告》，支持一键导出本地文档，可截图/打印作为合规学习归档台账。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面2：游戏闯关主页面 -->
+        <div class="page" id="pageGame">
+            <div class="info-panel">
+                <div class="info-item">
+                    <h3>当前职级</h3>
+                    <div class="num" id="rankText">实习生</div>
+                </div>
+                <div class="info-item">
+                    <h3>合规积分</h3>
+                    <div class="num" id="scoreNum">50</div>
+                </div>
+                <div class="info-item">
+                    <h3>风险值</h3>
+                    <div class="num" id="riskNum">0</div>
+                </div>
+                <div class="info-item">
+                    <h3>职场年份</h3>
+                    <div class="num" id="yearNum">1</div>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-title" id="eventTitle">入职第一天</div>
+                <div class="event-desc" id="eventDesc">你刚入职中国银行，作为一名新人实习生，部门组织合规培训，培训结束后同事私下告诉你：培训内容走个形式就行，不用认真记。你会怎么做？</div>
+                <div class="option-group" id="optionBox"></div>
+            </div>
+
+            <button class="btn btn-gray" onclick="switchPage('pageHome')">返回首页</button>
+            <div class="footer-tip">中国银行 线上互动警示教育小游戏</div>
+        </div>
+
+        <!-- 页面3：管理员统计后台 -->
+        <div class="page" id="pageAdmin">
+            <div class="card">
+                <div class="card-title">全员闯关数据统计后台</div>
+                <div id="statWrap"></div>
+                <button class="btn btn-green" style="margin-top:16px" onclick="exportCSV()">导出全部数据CSV报表</button>
+                <button class="btn btn-red" style="margin-top:12px" onclick="clearAllData()">清空所有统计数据</button>
+                <button class="btn btn-gray" style="margin-top:12px" onclick="switchPage('pageHome')">返回首页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 选错警示教育弹窗 -->
+    <div class="warn-modal" id="warnModal">
+        <div class="warn-box">
+            <h3 id="warnTitle">风险警示</h3>
+            <div class="warn-text" id="warnText"></div>
+            <button class="btn" onclick="closeWarnModal()">知晓风险，继续职场之路</button>
+        </div>
+    </div>
+
+    <!-- 结局弹窗 -->
+    <div class="end-modal" id="endModal">
+        <div class="modal-box">
+            <h2 id="endTitle">结局标题</h2>
+            <div class="end-label">个人综合合规评价</div>
+            <div class="end-text" id="endEval"></div>
+            <div class="end-label">合规类型判定</div>
+            <div class="end-text" id="endType"></div>
+            <div class="end-label">综合履职表现</div>
+            <div class="end-text" id="endContent"></div>
+            <div class="end-label">长期岗位对应后果</div>
+            <div class="consequence-box" id="endConsequence"></div>
+
+            <!-- 完整个人合规分析报告区块 -->
+            <div class="report-block">
+                <div class="report-title">个人合规分析完整报告</div>
+                <div class="end-text" id="fullReport"></div>
+            </div>
+
+            <button class="btn btn-green" onclick="downloadPersonalReport()">导出个人合规分析报告</button>
+            <button class="restart-btn" onclick="restartGame()" style="margin-top:10px">重新开启职场合规人生</button>
+        </div>
+    </div>
+
+    <script>
+        // 全局存储员工信息、游戏数据、全员统计台账
+        let userInfo = {};
+        let gameData = {
+            rank: 0,
+            rankList: ["实习生", "柜员专员", "部门主管", "支行经理", "支行行长"],
+            score: 50,
+            risk: 0,
+            year: 1,
+            eventIndex: 0
+        }
+        // 本地存储初始化统计台账
+        if(!localStorage.getItem("heguiGameData")){
+            localStorage.setItem("heguiGameData", JSON.stringify([]));
+        }
+        // 缓存完整报告文本，用于导出
+        let globalReportText = "";
+
+        // 事件题库（含分层警示教育）
+        const eventList = [
+            {
+                title: "入职合规培训",
+                desc: "你刚入职中国银行，作为一名新人实习生，部门组织合规培训，培训结束后同事私下告诉你：培训内容走个形式就行，不用认真记。你会怎么做？",
+                options: [
+                    {text:"认真学习，完整记录合规条款，主动向讲师提问难点", type:"standard", s:10, r:-5, warn:""},
+                    {text:"简单听听，签到完成培训即可", type:"neutral", s:0, r:0, warn:"【轻度合规风险警示】\n合规培训是全员强制学习要求，敷衍签到属于履职松懈。\n制度依据：《员工合规教育培训管理办法》\n风险危害：长期忽视制度学习会弱化风险识别能力，面对业务风险无法准确判断，埋下操作隐患。\n整改要求：每一次合规培训必须全程认真参与，做好学习笔记。"},
+                    {text:"敷衍走神，完全不关注合规内容", type:"violate", s:-10, r:12, warn:"【严重违规警示教育】\n违规事实：拒不参加合规教育培训，漠视行内风控学习要求。\n制度依据：中国银行员工行为管理二十条禁令、合规培训考核制度。\n内部问责：培训考核不合格扣除绩效、约谈警示、纳入新人重点管控台账。\n真实案例：多名新员工长期缺席合规培训，上岗后发生多笔操作差错，延迟转正并全行通报。"}
+                ]
+            },
+            {
+                title: "客户送礼答谢",
+                desc: "你接待一位办理大额理财的客户，业务办结后客户偷偷塞给你一张购物卡，感谢你耐心讲解，说只是一点心意。",
+                options: [
+                    {text:"当场婉拒，告知中行严禁收受客户礼品，并主动上报主管", type:"standard", s:15, r:-8, warn:""},
+                    {text:"推辞两次后收下，私下不跟任何人提起", type:"neutral", s:-8, r:15, warn:"【轻度合规风险警示】\n小额礼品、人情往来均属于廉洁从业红线范围，不存在“无伤大雅”的馈赠。\n制度依据：《员工廉洁从业十条禁令》。\n风险危害：收下客户礼品会形成利益捆绑，后续客户提出违规要求难以拒绝，滋生廉洁风险。"},
+                    {text:"欣然收下，认为是客户正常人情往来", type:"violate", s:-20, r:25, warn:"【严重违规警示教育】\n违规事实：收受授信/理财客户有价卡券，存在利益输送风险。\n制度依据：金融从业人员廉洁自律规定、中行员工从业禁令。\n问责后果：党内警告、扣发全年绩效、取消评优资格，情节严重给予记过处分。\n监管风险：银保监现场检查发现后，机构面临高额监管罚款。"}
+                ]
+            },
+            {
+                title: "同事借用系统账号",
+                desc: "同组同事临时外出，想借用你的业务系统账号登录办理业务，说很快就用完，不会留下痕迹。",
+                options: [
+                    {text:"严格拒绝，告知一人一号制度，引导他走临时授权流程", type:"standard", s:12, r:-6, warn:""},
+                    {text:"犹豫片刻后借给他，叮嘱他快点操作", type:"neutral", s:-5, r:10, warn:"【轻度合规风险警示】\n业务系统实行一人一号、专人专管，出借账号会造成操作责任无法追溯。\n制度依据：运营系统账号安全管理细则。\n风险危害：同事使用你的账号发生差错、违规操作，全部责任由账号持有人承担。"},
+                    {text:"直接出借账号，方便同事省事", type:"violate", s:-18, r:22, warn:"【严重违规警示教育】\n违规事实：违规出借业务操作账号，违反系统安全管控底线。\n制度依据：信息安全管理办法、柜面系统操作规范。\n问责结果：违规积分20分、全行通报批评、暂停系统操作权限1个月。\n重大隐患：他人利用账号办理虚假业务、泄露客户信息，引发资金案件。"}
+                ]
+            },
+            {
+                title: "领导要求简化流程",
+                desc: "领导为了快速完成业绩指标，让你跳过客户身份核验部分流程，先放款后续补材料。",
+                options: [
+                    {text:"坚持合规底线，向领导说明违规风险，按标准流程办理", type:"standard", s:20, r:-10, warn:""},
+                    {text:"折中处理，简化部分核验，关键资料事后补齐", type:"neutral", s:-10, r:18, warn:"【轻度合规风险警示】\n信贷三查制度不可拆分简化，事后补材料属于流程倒置，留存永久风控隐患。\n制度依据：贷款尽职调查管理办法。\n风险危害：客户身份、经营资质存疑无法及时识别，极易形成不良贷款。"},
+                    {text:"听从领导安排，直接简化流程加快业务办理", type:"violate", s:-25, r:30, warn:"【严重违规警示教育】\n违规事实：擅自简化授信客户身份尽调流程，未落实风控准入要求。\n制度依据：《商业银行信贷业务三查指引》、中行授信审批制度。\n终身追责：贷款形成不良后，经办人员、审批领导同步追责，扣减风险保证金、取消授信资格。\n监管处罚：机构被监管罚款，高管被监管约谈问责。"}
+                ]
+            },
+            {
+                title: "私下透露客户资产信息",
+                desc: "你的亲友想打听一位大客户的存款资产情况，说只是好奇问问，不会外传。",
+                options: [
+                    {text:"明确拒绝，告知客户信息保密规定，严守数据合规", type:"standard", s:14, r:-7, warn:""},
+                    {text:"模糊透露少量无关信息，不细说存款金额", type:"neutral", s:-7, r:12, warn:"【轻度合规风险警示】\n任何形式的客户资产、账户信息均属于保密信息，禁止向第三方透露。\n制度依据：《个人信息保护法》、客户信息安全管理规定。\n风险危害：信息外泄极易被电信诈骗分子利用，引发客户投诉与舆情风险。"},
+                    {text:"如实告知亲友客户资产明细", type:"violate", s:-22, r:28, warn:"【严重违规警示教育】\n违规事实：非法查询、泄露客户金融隐私信息。\n法律风险：违反《反洗钱法》《个人信息保护法》，属于违法违规行为。\n内部处置：给予纪律处分、解除劳动合同，造成客户损失需承担赔偿责任。\n行业影响：记入金融行业从业人员不良从业记录。"}
+                ]
+            },
+            {
+                title: "晋升考核抉择",
+                desc: "你迎来支行行长晋升考核，有两条路：一是长期坚守合规零风险，业绩平稳；二是放宽部分风控红线冲刺短期业绩冲排名。",
+                options: [
+                    {text:"坚守全流程合规，稳步经营，不触碰任何风控红线", type:"standard", s:30, r:-15, warn:""},
+                    {text:"适度放宽小额业务风控，平衡业绩与合规", type:"neutral", s:-12, r:20, warn:"【轻度合规风险警示】\n风控标准不能根据业绩考核灵活调整，小额业务同样存在集中违约、洗钱风险。\n制度依据：全行统一风险授信标准管理办法。\n长期隐患：批量放宽标准会累积隐性不良，集中爆发后冲击支行资产质量。"},
+                    {text:"大量简化风控流程，全力冲刺业绩排名", type:"violate", s:-35, r:40, warn:"【严重违规警示教育】\n违规事实：为完成考核指标人为降低风控准入门槛，放任业务风险。\n制度依据：支行管理人员风控履职问责办法。\n重大后果：批量不良贷款爆发，支行资产质量评级下调，管理人员降职、调离管理岗位。\n监管追责：分行高管承担管理责任，全行年度合规考核一票否决。"}
+                ]
+            }
+        ]
+
+        // DOM缓存
+        const rankText = document.getElementById("rankText");
+        const scoreNum = document.getElementById("scoreNum");
+        const riskNum = document.getElementById("riskNum");
+        const yearNum = document.getElementById("yearNum");
+        const eventTitle = document.getElementById("eventTitle");
+        const eventDesc = document.getElementById("eventDesc");
+        const optionBox = document.getElementById("optionBox");
+        const warnModal = document.getElementById("warnModal");
+        const warnTitle = document.getElementById("warnTitle");
+        const warnText = document.getElementById("warnText");
+        const endModal = document.getElementById("endModal");
+        const endTitle = document.getElementById("endTitle");
+        const endEval = document.getElementById("endEval");
+        const endType = document.getElementById("endType");
+        const endContent = document.getElementById("endContent");
+        const endConsequence = document.getElementById("endConsequence");
+        const fullReport = document.getElementById("fullReport");
+        const statWrap = document.getElementById("statWrap");
+
+        // 页面切换
+        function switchPage(pageId) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById(pageId).classList.add("active");
+            if(pageId === "pageAdmin") renderAdminStat();
+        }
+
+        // 校验登录信息，进入游戏
+        function startGame() {
+            const uid = document.getElementById("inputUid").value.trim();
+            const name = document.getElementById("inputName").value.trim();
+            const dept = document.getElementById("inputDept").value;
+            const post = document.getElementById("inputPost").value;
+            if(!uid || !name) {
+                alert("请完整填写员工工号、姓名必填信息！");
+                return;
+            }
+            userInfo = { uid, name, dept, post, time: new Date().toLocaleString() };
+            // 重置游戏数据
+            gameData = {
+                rank: 0, rankList: ["实习生", "柜员专员", "部门主管", "支行经理", "支行行长"],
+                score: 50, risk: 0, year: 1, eventIndex: 0
+            }
+            updatePanel();
+            renderEvent();
+            switchPage("pageGame");
+        }
+
+        // 渲染当前事件（选项随机打乱）
+        function renderEvent() {
+            const curEvent = eventList[gameData.eventIndex];
+            eventTitle.innerText = curEvent.title;
+            eventDesc.innerText = curEvent.desc;
+            optionBox.innerHTML = "";
+            let shuffleOpt = [...curEvent.options].sort(() => Math.random() - 0.5);
+            shuffleOpt.forEach(opt => {
+                let btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt.text;
+                btn.onclick = () => selectOption(opt);
+                optionBox.appendChild(btn);
+            })
+        }
+
+        // 更新顶部数据面板
+        function updatePanel() {
+            rankText.innerText = gameData.rankList[gameData.rank];
+            scoreNum.innerText = gameData.score;
+            riskNum.innerText = gameData.risk;
+            yearNum.innerText = gameData.year;
+        }
+
+        // 选择选项逻辑
+        function selectOption(opt) {
+            gameData.score += opt.s;
+            gameData.risk += opt.r;
+            gameData.year += 1;
+            if(gameData.score >= 80 && gameData.rank < 4) gameData.rank += 1;
+            updatePanel();
+            if(opt.type === "standard") {
+                gameData.eventIndex += 1;
+                judgeNext();
+            } else {
+                warnTitle.innerText = opt.type === "neutral" ? "轻度合规风险提醒" : "严重违规警示教育";
+                warnText.innerText = opt.warn;
+                warnModal.style.display = "flex";
+            }
+        }
+
+        // 关闭警示弹窗，进入下一题/结局
+        function closeWarnModal() {
+            warnModal.style.display = "none";
+            gameData.eventIndex += 1;
+            judgeNext();
+        }
+        function judgeNext() {
+            if(gameData.eventIndex >= eventList.length) triggerEnding();
+            else renderEvent();
+        }
+
+        // 结局生成，生成完整个人合规报告
+        function triggerEnding() {
+            endModal.style.display = "flex";
+            const s = gameData.score;
+            const r = gameData.risk;
+            const rk = gameData.rank;
+            let title, evalText, typeText, contentText, consequenceText, conseClass;
+            let levelName, shortEval, fixPlan;
+
+            if(r >= 80) {
+                title = "结局一：违规落马，职业生涯终止";
+                evalText = "个人综合评价：合规底线全面失守，长期抱有侥幸心理，多次突破风控与廉洁红线，风险防控意识严重缺失，不具备金融从业人员基本职业素养。";
+                typeText = "⚠️ 高风险失范人员，无合规相关荣誉资格";
+                contentText = "从业全程频繁简化流程、收受客户利益、泄露客户信息，多笔业务存在实质性重大违规。长期积累超高风险值，内部专项审计直接锁定全部违规记录，问题全部属实。";
+                consequenceText = "现实岗位后果：全行通报批评、扣除全部绩效奖金、给予纪律处分，解除劳动合同；记入银行业失信黑名单，终身不得入职金融机构；涉及资金损失、违法情形移交监管与司法机关终身追责。";
+                conseClass = "";
+                levelName = "不合格（高风险）";
+                shortEval = "合规意识严重缺失，多处重大违规，岗位履职风险极高";
+                fixPlan = "1.停工开展全行合规专项封闭培训；2.提交3000字深度合规检讨；3.纳入全年重点异常行为管控；4.月度提交合规自查报告直至风险清零；5.重新考核合格后方可上岗。";
+            } else if(s >= 120 && rk === 4 && r <= 30) {
+                title = "结局二：合规标杆 · 支行行长典范";
+                evalText = "个人综合评价：全职业生涯坚守合规底线，每一类风险场景均能精准识别、规范处置，无任何违规操作，风险预判能力、制度执行力远超全行平均水平，是全员合规学习标杆。";
+                typeText = "🏆 全行全能合规标杆标兵，优先参评年度合规先进个人";
+                contentText = "六段职场关键抉择全部选择合规标准方案，零操作瑕疵、零廉洁风险、零客户信息泄露隐患，风险值长期维持低位，凭借稳健合规管理顺利晋升支行行长。";
+                consequenceText = "现实岗位正向后果：年度评优、干部提拔优先推荐；纳入分行合规讲师库，开展全员警示教育分享；岗位风险容错率极高，无审计追责隐患，职业发展长期稳定向上。";
+                conseClass = "good-consequence";
+                levelName = "优秀（合规标杆）";
+                shortEval = "全流程零违规，风险识别处置能力突出，可作为全行合规示范人员";
+                fixPlan = "1.持续深耕监管新规与行内制度，保持零风险履职；2.主动承担部门合规宣讲、案例分享工作；3.牵头梳理岗位风险清单，带动身边同事提升合规素养；4.优先推荐参与分行合规先进评选。";
+            } else if(s >= 60 && s < 120 && r < 60) {
+                title = "结局三：平稳度日 · 普通合规达标员工";
+                evalText = "个人综合评价：基础合规认知达标，能够规避重大红线违规，但面对人情、业绩压力时容易放松标准，存在一定侥幸心理，风险敏感度一般，合规素养仍有较大提升空间。";
+                typeText = "📋 合规达标稳健型员工，无法获评合规标兵";
+                contentText = "大部分场景遵守制度，少数场景选择折中简化操作，风险值可控但存在累积隐患，晋升速度平缓，止步中层管理岗位，无重大处分记录。";
+                consequenceText = "现实岗位中性后果：年度合规考核合格，不影响正常履职；不可参与合规先进、评优提拔；需常态化参加月度合规警示教育，持续降低个人风险隐患。";
+                conseClass = "";
+                levelName = "合格（达标）";
+                shortEval = "基础合规掌握到位，但存在侥幸变通心理，隐性风险需持续管控";
+                fixPlan = "1.梳理本次闯关所有折中违规场景，建立个人风险错题台账；2.每周自学1篇分行违规警示案例；3.业务办理严格执行流程留痕，杜绝人情简化操作；4.季度向合规岗提交自查小结。";
+            } else {
+                title = "结局四：隐患缠身，主动离职转行";
+                evalText = "个人综合评价：合规意识薄弱，多次选择折中、违规操作，长期背负大量风险隐患，内心持续存在审计追责焦虑，风险管控主动性严重不足。";
+                typeText = "🚨 重点风险关注人员，纳入部门合规重点台账";
+                contentText = "多笔业务存在流程简化、人情变通等违规倾向，风险值持续偏高，担心后续审计暴露问题，无法长期承受岗位风控压力。";
+                consequenceText = "现实岗位负面后果：年度合规考核扣分，取消当年评优资格；持续被部门合规岗跟踪管控；若不主动整改，次年将开展专项约谈、扣减绩效薪酬。";
+                conseClass = "";
+                levelName = "预警（风险关注）";
+                shortEval = "合规认知薄弱，风险隐患累积较多，需专项整改提升";
+                fixPlan = "1.系统学习柜面、信贷、廉洁、客户信息保护四类核心制度；2.对照本次测评错题逐条撰写整改说明；3.由主管一对一监督日常业务操作3个月；4.每月参加2次合规专项学习并留存笔记。";
+            }
+
+            endTitle.innerText = title;
+            endEval.innerText = evalText;
+            endType.innerText = typeText;
+            endContent.innerText = contentText;
+            endConsequence.innerText = consequenceText;
+            endConsequence.className = "consequence-box " + conseClass;
+
+            // 拼接完整个人合规报告文本
+            const reportText = `
+============================================
+中国银行兴义分行 个人合规分析报告
+测评时间：${userInfo.time}
+============================================
+一、员工基础信息
+员工工号：${userInfo.uid}
+姓    名：${userInfo.name}
+所属部门：${userInfo.dept || "未填写"}
+岗    位：${userInfo.post || "未填写"}
+当前模拟职级：${gameData.rankList[gameData.rank]}
+模拟从业年限：${gameData.year}年
+
+二、本次测评核心指标
+综合合规积分：${gameData.score}分
+个人风险累积值：${gameData.risk}分
+综合合规评级：${levelName}
+
+三、综合合规画像
+${shortEval}
+
+四、四大维度履职表现说明
+1. 入职合规培训维度：风险认知基础${s>=70?"良好":"薄弱"}
+2. 廉洁从业维度：${r>=50?"存在廉洁风险隐患":"能够坚守礼品礼金红线"}
+3. 系统账号与客户信息维度：${s>=90?"信息保密合规意识强":"存在信息泄露操作倾向"}
+4. 信贷/业务流程风控维度：${s>=100?"坚决杜绝流程简化":"易受业绩压力放宽风控标准"}
+
+五、个人短板诊断
+${evalText}
+
+六、专属整改提升方案
+${fixPlan}
+
+七、合规标兵类型判定
+${typeText}
+
+八、长期岗位履职对应后果
+${consequenceText}
+
+============================================
+报告用途：员工个人合规学习归档、部门合规考核参考
+============================================
+            `;
+            globalReportText = reportText;
+            fullReport.innerText = reportText;
+
+            // 保存本次测评数据到本地统计台账
+            const allData = JSON.parse(localStorage.getItem("heguiGameData"));
+            const record = {
+                user: userInfo,
+                score: gameData.score,
+                risk: gameData.risk,
+                finalRank: gameData.rankList[gameData.rank],
+                year: gameData.year
+            }
+            allData.push(record);
+            localStorage.setItem("heguiGameData", JSON.stringify(allData));
+        }
+
+        // 导出个人合规报告本地txt文件
+        function downloadPersonalReport() {
+            if(!globalReportText) {
+                alert("暂无报告内容！");
+                return;
+            }
+            const blob = new Blob(["\uFEFF" + globalReportText], { type: "text/plain;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `个人合规分析报告_${userInfo.name}_${userInfo.uid}.txt`;
+            a.click();
+        }
+
+        // 重置游戏，返回首页
+        function restartGame() {
+            endModal.style.display = "none";
+            globalReportText = "";
+            switchPage("pageHome");
+        }
+
+        // 渲染管理员统计面板
+        function renderAdminStat() {
+            const dataList = JSON.parse(localStorage.getItem("heguiGameData")) || [];
+            const total = dataList.length;
+            if(total === 0) {
+                statWrap.innerHTML = `<p class="desc-text">暂无员工闯关测评数据，等待员工参与后查看统计。</p>`;
+                return;
+            }
+            // 计算统计指标
+            const scoreArr = dataList.map(i => i.score);
+            const riskArr = dataList.map(i => i.risk);
+            const avgScore = (scoreArr.reduce((a,b)=>a+b,0)/total).toFixed(1);
+            const maxScore = Math.max(...scoreArr);
+            const minScore = Math.min(...scoreArr);
+            const highRiskCount = dataList.filter(i => i.risk >= 80).length;
+            // 岗位分布统计
+            let postMap = {};
+            dataList.forEach(item => {
+                let p = item.user.post || "未选择";
+                postMap[p] = (postMap[p] || 0) + 1;
+            })
+            // 拼接HTML
+            let html = `<div class="card-title">整体数据概览</div>
+            <div class="stat-item"><span>累计参与人数</span><span>${total}人</span></div>
+            <div class="stat-item"><span>平均合规积分</span><span>${avgScore}分</span></div>
+            <div class="stat-item"><span>最高合规积分</span><span>${maxScore}分</span></div>
+            <div class="stat-item"><span>最低合规积分</span><span>${minScore}分</span></div>
+            <div class="stat-item"><span class="stat-red">高风险人员（风险≥80）</span><span class="stat-red">${highRiskCount}人</span></div>
+            <br><div class="card-title">各岗位参与分布</div>`;
+            for(let k in postMap) {
+                html += `<div class="stat-item"><span>${k}</span><span>${postMap[k]}人</span></div>`;
+            }
+            statWrap.innerHTML = html;
+        }
+
+        // 导出CSV报表
+        function exportCSV() {
+            const dataList = JSON.parse(localStorage.getItem("heguiGameData")) || [];
+            if(dataList.length === 0) {
+                alert("暂无数据可导出！");
+                return;
+            }
+            let header = "测评时间,员工工号,姓名,部门,岗位,最终职级,合规积分,风险值,职场年限\n";
+            let rows = [];
+            dataList.forEach(item => {
+                const u = item.user;
+                const row = [u.time, u.uid, u.name, u.dept, u.post, item.finalRank, item.score, item.risk, item.year];
+                rows.push(row.join(","));
+            })
+            let csv = "\uFEFF" + header + rows.join("\n");
+            let blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+            let a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "中银合规游戏全员测评数据.csv";
+            a.click();
+        }
+
+        // 清空全部统计数据
+        function clearAllData() {
+            if(confirm("确定清空所有员工测评统计数据？操作不可恢复！")) {
+                localStorage.setItem("heguiGameData", JSON.stringify([]));
+                renderAdminStat();
+                alert("数据已全部清空");
+            }
+        }
+
+        window.onload = function() {
+            switchPage("pageHome");
+        }
+    </script>
+</body>
+</html>
